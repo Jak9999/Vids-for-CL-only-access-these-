@@ -1,0 +1,69 @@
+"""Configurable 'POV: you can't stop saying X' meme (based on meme2), with fitted text."""
+import os, sys, math
+os.environ.setdefault("OUTRO", "Follow for a daily English fix")
+_src = open("/home/claude/reel/meme2.py").read().rsplit('if __name__ == "__main__":', 1)[0]
+CFGS_M = {
+ "returnback": dict(pov="POV: you can’t stop saying “return back”",
+     qa=[(0.15, "Where will you go?", 0.75, "I’ll return back home."), (1.6, "And tomorrow?", 2.2, "Return back to work."),
+         (3.0, "After the holiday?", 3.55, "I’ll return back… again.")],
+     counter="“back” counter: {n}", loop="Return back… return back…", final=39, tomb="Killed by “back” ×39",
+     fix_title="“Return” already means “go back”", fix=["I’ll return home.", "I’ll go back home.", "She returned to work."],
+     out="2026-12-01-return-back-meme"),
+ "emphasize": dict(pov="POV: you can’t stop saying “emphasize on”",
+     qa=[(0.15, "What’s your focus?", 0.75, "Emphasize on teamwork."), (1.6, "Why is it important?", 2.2, "Emphasize on safety!"),
+         (3.0, "Anything else?", 3.55, "Emphasize on… on…")],
+     counter="“on” counter: {n}", loop="Emphasize on… emphasize on…", final=27, tomb="Killed by “on” ×27",
+     fix_title="No “on” after “emphasize”", fix=["Let’s emphasize teamwork.", "Put emphasis on teamwork.", "The essay emphasizes safety."],
+     out="2026-12-03-emphasize-on-meme"),
+}
+MCFG = CFGS_M[os.environ["MEME"]]
+R = [('"POV: every answer starts with \\u201cI think\\u2026\\u201d", font("Bold", 38)', 'MCFG["pov"], fitf(MCFG["pov"], "Bold", 38, 900)'),
+     ('f"\\u201cI think\\u201d counter: {n}", 0, 2, font("Bold", 54)', 'MCFG["counter"].format(n=n), 0, 2, fitf(MCFG["counter"].format(n=n), "Bold", 54, 600)'),
+     ('600, 130, prog(t, tq, .3), -150, q, font("Bold", 46))', '600, 130, prog(t, tq, .3), -150, q, fitf(q, "Bold", 46, 540))'),
+     ('640, 130, prog(t, ta, .3), 120, a, font("Bold", 52)', '640, 130, prog(t, ta, .3), 120, a, fitf(a, "Bold", 52, 580)'),
+     ('"I think\\u2026 I think\\u2026", font("Bold", 52)', 'MCFG["loop"], fitf(MCFG["loop"], "Bold", 52, 580)'),
+     ('n = 3 + int(44 * ease', 'n = 3 + int((MCFG["final"] - 3) * ease'),
+     ('"Killed by \\u201cI think\\u201d \\u00d747", 526, yb - 230, font("Medium", 36)', 'MCFG["tomb"], 526, yb - 230, fitf(MCFG["tomb"], "Medium", 36, 400)')]
+for a, b in R:
+    a = a.encode('ascii').decode('unicode_escape')
+    assert a in _src, a
+    _src = _src.replace(a, b)
+def fitf(txt, w, s, maxw):
+    while s > 24 and font(w, s).measureText(txt) > maxw: s -= 2
+    return font(w, s)
+exec(_src)
+QA = MCFG["qa"]
+
+def sFix(cv, t, gt):
+    flat_bg(cv, MINT, (134, 238, 198), gt, 3)
+    slab(cv, 540, 360, "THE FIX", font("Bold", 150), NAVY, WHITE, prog(t, .05, .35), -3)
+    k = ease(prog(t, .45, .4)); tt = MCFG["fix_title"]
+    text(cv, tt, 540, 560 + (1 - k) * 20, fitf(tt, "Bold", 60, 960), NAVY, 255 * k)
+    text(cv, "Say it like this:", 540, 640 + (1 - k) * 20, font("Medium", 44), NAVY, 255 * k)
+    for i, ln in enumerate(MCFG["fix"]):
+        kk = prog(t, .8 + i * .4, .4)
+        if kk <= 0: continue
+        s = lerp(.5, 1, spring(kk)); cy = 790 + i * 160
+        cv.save(); cv.translate(540, cy); cv.scale(s, s); cv.saveLayerAlpha(None, int(255 * clamp(kk * 3)))
+        rrect(cv, -430, -58, 430, 70, 50, P(NAVY, 60, blur=6)); rrect(cv, -430, -62, 430, 62, 50, P(WHITE))
+        check_badge(cv, -360, 0, .55); text(cv, ln, 30, 0, fitf(ln, "Bold", 54, 700), NAVY)
+        cv.restore(); cv.restore()
+    pop = back(prog(t, 1.9, .5))
+    jak(cv, 540, 1640 + (1 - pop) * 400, .55, gt, mouth="grin", blink=blink_at(t))
+    if t > 3.3: speedlines(cv, prog(t, 3.3, .3))
+
+SCENES = [(s1, 5.7), (s2, 3.4), (s3, 3.2), (sFix, 3.6), (sD, 3.6)]
+STARTS = np.cumsum([0] + [d for _, d in SCENES])[:-1]; TOTAL = sum(d for _, d in SCENES)
+
+if __name__ == "__main__":
+    out = f"/home/claude/reel/meme3/{MCFG['out']}"; os.makedirs(out, exist_ok=True)
+    m = sys.argv[1]
+    if m == "stills":
+        from PIL import Image
+        ts = [float(x) for x in sys.argv[2].split(",")]
+        ims = [Image.fromarray(draw(t)[:, :, [2, 1, 0]]).resize((270, 480)) for t in ts]
+        c = Image.new("RGB", (270 * len(ims), 480)); [c.paste(im, (i * 270, 0)) for i, im in enumerate(ims)]; c.save(f"{out}/contact.png")
+    elif m == "part":
+        render(int(sys.argv[2]), int(sys.argv[3]), f"{out}/part{sys.argv[4]}.mp4")
+    elif m == "sound":
+        sound2(f"{out}/music.wav"); print(int(round(TOTAL * FPS)))
