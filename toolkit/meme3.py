@@ -15,6 +15,18 @@ CFGS_M = {
      counter="“on” counter: {n}", loop="Emphasize on… emphasize on…", final=27, tomb="Killed by “on” ×27",
      fix_title="No “on” after “emphasize”", fix=["Let’s emphasize teamwork.", "Put emphasis on teamwork.", "The essay emphasizes safety."],
      out="2026-12-03-emphasize-on-meme"),
+ "explainme": dict(pov="POV: you can\u2019t stop saying \u201cexplain me\u201d",
+     qa=[(0.15, "Any questions?", 0.75, "Can you explain me?"), (1.6, "Explain what?", 2.2, "Explain me again!"),
+         (3.0, "\u2026Explain WHAT?", 3.55, "Explain me\u2026 the question?")],
+     counter="\u201cexplain me\u201d counter: {n}", loop="Explain me\u2026 explain me\u2026", final=33, tomb="Killed by \u201cexplain me\u201d \u00d733",
+     fix_title="Explain something TO someone", fix=["Can you explain it to me?", "Can you explain this?", "Please explain the task to me."],
+     out="2026-12-05-explain-me-meme"),
+ "25years": dict(pov="POV: you say \u201cI have 25 years\u201d",
+     qa=[(0.15, "How old are you?", 0.75, "I have 25 years."), (1.6, "Sorry?", 2.2, "I have 25 years!"),
+         (3.0, "And your brother?", 3.55, "He has\u2026 30 years?")],
+     counter="\u201chave years\u201d counter: {n}", loop="I have\u2026 I have\u2026 years\u2026", final=25, tomb="Killed by \u201cI have 25 years\u201d",
+     fix_title="Use BE for age, not HAVE", fix=["I\u2019m 25.", "I\u2019m 25 years old.", "My brother is 30."],
+     out="2026-12-06-i-have-25-years-meme"),
 }
 MCFG = CFGS_M[os.environ["MEME"]]
 R = [('"POV: every answer starts with \\u201cI think\\u2026\\u201d", font("Bold", 38)', 'MCFG["pov"], fitf(MCFG["pov"], "Bold", 38, 900)'),
@@ -46,7 +58,7 @@ def sFix(cv, t, gt):
         s = lerp(.5, 1, spring(kk)); cy = 790 + i * 160
         cv.save(); cv.translate(540, cy); cv.scale(s, s); cv.saveLayerAlpha(None, int(255 * clamp(kk * 3)))
         rrect(cv, -430, -58, 430, 70, 50, P(NAVY, 60, blur=6)); rrect(cv, -430, -62, 430, 62, 50, P(WHITE))
-        check_badge(cv, -360, 0, .55); text(cv, ln, 30, 0, fitf(ln, "Bold", 54, 700), NAVY)
+        check_badge(cv, -370, 0, .55); text(cv, ln, 35, 0, fitf(ln, "Bold", 54, 620), NAVY)
         cv.restore(); cv.restore()
     pop = back(prog(t, 1.9, .5))
     jak(cv, 540, 1640 + (1 - pop) * 400, .55, gt, mouth="grin", blink=blink_at(t))
