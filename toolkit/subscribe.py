@@ -5,8 +5,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-T0, DUR = 3.0, 3.6
-CX, CY = 500, 1530              # clear of the Shorts right-hand buttons and bottom title
+import os
+T0, DUR = float(os.environ.get("SUB_T0", 3.0)), 3.6
+CX, CY = 500, int(os.environ.get("SUB_Y", 1530))   # x keeps clear of the Shorts right-hand buttons
 FD = "/usr/share/fonts/truetype/google-fonts/"
 def F(w, s): return ImageFont.truetype(FD + f"Poppins-{w}.ttf", s)
 EMO = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
