@@ -32,6 +32,36 @@ QUIZ = {
  "fewerless": dict(pill="IELTS 2027 quiz", topic="fewer or less?", qs=[("There are ", " cars today.", ["A. fewer", "B. less"], 0, "fewer", "fewer + things you can count"),
                                                                      ("I drink ", " coffee now.", ["A. fewer", "B. less"], 1, "less", "less + things you can’t count")],
      trick=[("fewer", " = countable (cars, people)", PINK), ("less", " = uncountable (water, time)", PURP_L)], extra="fewer mistakes · less stress", out_sub="for IELTS 2027"),
+ "makedo": dict(pill="IELTS 2027 quiz", topic="make or do?", hook=["CAN YOU", "GET 2/2?"], hc=PINK,
+     qs=[("Everyone ", " mistakes.", ["A. makes", "B. does"], 0, "makes", "make + mistakes, plans, decisions"),
+         ("I ", " my homework daily.", ["A. make", "B. do"], 1, "do", "do + homework, work, exercise")],
+     trick=[("make", " = create something", PINK), ("do", " = tasks and activities", PURP_L)], extra="make a decision · do the dishes", out_sub="for IELTS 2027"),
+ "affect": dict(pill="IELTS 2027 quiz", topic="affect or effect?", hook=["BAND 7", "CHECK"], hc=GRN, layout="side",
+     qs=[("Stress can ", " your sleep.", ["affect", "effect"], 0, "affect", "affect = a verb (action)"),
+         ("It had a big ", " on me.", ["affect", "effect"], 1, "effect", "effect = a noun (result)")],
+     trick=[("affect", " = verb: it affects me", PINK), ("effect", " = noun: a big effect", PURP_L)], extra="A affects B · B is the effect", out_sub="for IELTS 2027"),
+ "inonat": dict(pill="IELTS 2027 quiz", topic="in, on or at?", hook=["TRAP", "QUESTION"], hc=PINK,
+     qs=[("The exam is ", " Monday.", ["A. in", "B. on", "C. at"], 1, "on", "on + days and dates"),
+         ("See you ", " 5 pm!", ["A. in", "B. on", "C. at"], 2, "at", "at + exact times")],
+     trick=[("in", " = months, years: in 2027", PINK), ("on", " = days: on Monday", PURP_L), ("at", " = times: at 5 pm", PINK)],
+     extra="in December · on 5 December · at 9 am", out_sub="for IELTS 2027"),
+ "muchmany": dict(pill="IELTS 2027 quiz", topic="much or many?", hook=["TEST", "YOURSELF"], hc=AMB, layout="side",
+     qs=[("How ", " money is left?", ["much", "many"], 0, "much", "much + things you can't count"),
+         ("How ", " people came?", ["much", "many"], 1, "many", "many + things you can count")],
+     trick=[("much", " = can't count: time, money", PINK), ("many", " = can count: people, books", PURP_L)], extra="much water · many bottles", out_sub="for IELTS 2027"),
+ "saytell": dict(pill="IELTS 2027 quiz", topic="say or tell?", hook=["POP", "QUIZ"], hc=AMB,
+     qs=[("She ", " me the truth.", ["A. said", "B. told"], 1, "told", "tell + a person: tell me"),
+         ("He ", " that he was tired.", ["A. said", "B. told"], 0, "said", "say + the words: say that...")],
+     trick=[("tell", " + someone: tell me", PINK), ("say", " + something: say hello", PURP_L)], extra="She told me… · She said that…", out_sub="for IELTS 2027"),
+ "loseloose": dict(pill="IELTS 2027 quiz", topic="lose or loose?", hook=["SPELLING", "TRAP"], hc=PINK, layout="side",
+     qs=[("Don't ", " your passport!", ["lose", "loose"], 0, "lose", "lose = not have it anymore"),
+         ("These jeans are too ", ".", ["lose", "loose"], 1, "loose", "loose = not tight")],
+     trick=[("lose", " (one o) = can't find it", PINK), ("loose", " (two o's) = not tight", PURP_L)], extra="lose your keys · loose shoes", out_sub="for IELTS 2027"),
+ "triptravel": dict(pill="IELTS 2027 quiz", topic="trip, travel or journey?", hook=["CAN YOU", "GET 2/2?"], hc=GRN,
+     qs=[("How was your ", " to Lisbon?", ["A. travel", "B. trip", "C. journey"], 1, "trip", "trip = a visit somewhere"),
+         ("I love to ", ".", ["A. travel", "B. trip", "C. journey"], 0, "travel", "travel = the verb (the activity)")],
+     trick=[("travel", " = verb: I love to travel", PINK), ("trip", " = a visit: a weekend trip", PURP_L), ("journey", " = the ride: a long journey", PINK)],
+     extra="a 3-hour journey · a weekend trip", out_sub="for IELTS 2027"),
 }
 NAME = os.environ.get("REEL") or sys.argv[1]
 
@@ -146,7 +176,8 @@ def q_scenes(c):
             rk = t - REV
             wink = "wink" if .1 < rk < .8 else "smile"
             avatar(im, 150, 210, 170 * (back(prog(t, -.3, .45)) if qi == 0 else 1), wink, 1.0, gt, glow=False)
-            kinetic(im, ["POP", "QUIZ"], 330, F("Bold", 120), [WHITE, AMB], t, -.4 if qi == 0 else -.1, .1, .35)
+            hk = c.get("hook", ["POP", "QUIZ"])
+            kinetic(im, hk, 330 if hk == ["POP", "QUIZ"] else 352, fitF(" ".join(hk), "Bold", 120, 760), [WHITE, c.get("hc", AMB)], t, -.4 if qi == 0 else -.1, .1, .35)
             put(im, pill_spr(f"Question {qi + 1}/2 · {c['topic']}", AMB, AMB_D), W / 2, 470, ease(prog(t, -.3, .3)))
             k = prog(t, -.3, .35); s = .85 + .15 * spring(k)
             put(im, gspr(940, 170), W / 2, 650, ease(k * 2), s)
@@ -155,18 +186,24 @@ def q_scenes(c):
             left_text(im, a_, f_, WHITE, x0, 645, ease(k * 2))
             left_text(im, blank, f_, GRN if rk > 0 else LAV, x0 + f_.getlength(a_), 645, ease(k * 2))
             left_text(im, b_, f_, WHITE, x0 + f_.getlength(a_ + blank), 645, ease(k * 2))
+            side = c.get("layout") == "side" and len(opts) == 2; three = len(opts) == 3
             for i, o in enumerate(opts):
-                kk = prog(t, -.15 + i * .1, .35); cy = 860 + i * 175
+                kk = prog(t, -.15 + i * .1, .35)
+                if side: cx_, cy = W / 2 + (i * 2 - 1) * 240, 900
+                elif three: cx_, cy = W / 2, 830 + i * 140
+                else: cx_, cy = W / 2, 860 + i * 175
                 if kk <= 0: continue
                 right = rk > 0 and i == ans; wrong = rk > 0 and i != ans; rr = clamp(rk * 3) if rk > 0 else 0
                 sc = .85 + .15 * spring(kk) + (.05 * math.sin(clamp(rk / .35) * math.pi) if right else 0)
-                put(im, gspr(720, 135, tint=GRN if right else WHITE, fa=.11 + .7 * rr * right, ba=.42), W / 2, cy, ease(kk * 2) * (1 - .45 * rr * wrong), sc)
-                f2 = F("Bold", 62); tw = f2.getlength(o)
-                put(im, tspr(o, f2, GRN_D if right else WHITE, not right), W / 2, cy - 4, ease(kk * 2) * (1 - .45 * rr * wrong), sc)
+                bw, bh = (440, 170) if side else (720, 120 if three else 135)
+                put(im, gspr(bw, bh, tint=GRN if right else WHITE, fa=.11 + .7 * rr * right, ba=.42), cx_, cy, ease(kk * 2) * (1 - .45 * rr * wrong), sc)
+                f2 = fitF(o, "Bold", 62, bw - 60); tw = f2.getlength(o)
+                put(im, tspr(o, f2, GRN_D if right else WHITE, not right), cx_, cy - 4, ease(kk * 2) * (1 - .45 * rr * wrong), sc)
                 if wrong:
-                    x = W / 2 - tw / 2 - 12; ImageDraw.Draw(im).rounded_rectangle((x, cy - 8, x + (tw + 24) * ease(rk / .3), cy + 6), 7, fill=RED_D)
+                    x = cx_ - tw / 2 - 12; ImageDraw.Draw(im).rounded_rectangle((x, cy - 8, x + (tw + 24) * ease(rk / .3), cy + 6), 7, fill=RED_D)
                 if right:
-                    icon(im, "check", W // 2 + 330, cy - 40, back(prog(rk, .1, .35))); sparkle(im, W // 2 + 330, cy - 40, prog(rk, .2, .6), GRN, rad=100)
+                    ix, iy = (int(cx_ + 170), cy - 70) if side else (W // 2 + 330, cy - 40)
+                    icon(im, "check", ix, iy, back(prog(rk, .1, .35))); sparkle(im, ix, iy, prog(rk, .2, .6), GRN, rad=100)
             if rk <= 0: countdown(im, t)
             else:
                 kk = ease(prog(rk, .35, .4)); put(im, gspr(860, 130, tint=(40, 32, 100), fa=.85, ba=.3), W / 2, 1270, kk, .8 + .2 * spring(prog(rk, .35, .5)))
@@ -184,8 +221,9 @@ def q_scenes(c):
             lay = Image.new("RGBA", (W, 100), (0, 0, 0, 0))
             ImageDraw.Draw(lay).rounded_rectangle((x0 - 10, 18, x0 + f_.getlength(hw) + 10, 86), 14, fill=col + (150,)); im.paste(lay, (0, int(cy - 52)), lay)
             left_text(im, hw, f_, WHITE, x0, cy - 4, ease(k * 2)); left_text(im, rest, f_, WHITE, x0 + f_.getlength(hw), cy - 4, ease(k * 2))
-        kk = ease(prog(t, 1.5, .4)); put(im, tspr(c["extra"], fitF(c["extra"], "Bold", 54, 900), LAV), W / 2, 1010, kk)
-        k2 = ease(prog(t, 1.9, .4)); put(im, tspr("Comment your score: 0/2, 1/2 or 2/2", F("Medium", 46), WHITE), W / 2, 1110, k2)
+        ye = 640 + (len(c["trick"]) - 1) * 175 + 195
+        kk = ease(prog(t, 1.5, .4)); put(im, tspr(c["extra"], fitF(c["extra"], "Bold", 54, 900), LAV), W / 2, ye, kk)
+        k2 = ease(prog(t, 1.9, .4)); put(im, tspr("Comment your score: 0/2, 1/2 or 2/2", F("Medium", 46), WHITE), W / 2, ye + 100, k2)
     sfx = lambda: [(CD0 + i * CDS, "tick") for i in range(3)] + [(REV, "right"), (REV + .1, "wrong")]
     return [(qscene(0), QD, False, [(.05, "hello")] + sfx()), (qscene(1), QD, False, sfx()),
             (trick, 3.4, True, [(.5, "tick"), (.95, "tick")]), (outro(c["out_sub"]), 3.8, False, [(1.5, "wink")])]
