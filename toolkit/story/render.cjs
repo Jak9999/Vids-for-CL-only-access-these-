@@ -1,0 +1,4 @@
+const F=require('./xmas.cjs'),{createCanvas}=require('@napi-rs/canvas'),{spawn}=require('child_process');const [a,b,out]=[+process.argv[2],+process.argv[3],process.argv[4]],SUB=4;
+const c=createCanvas(1080,1920),k=c.getContext('2d'),m=createCanvas(1080,1920),x=m.getContext('2d');
+const p=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','60','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-crf','16','-preset','veryfast','-g','120',out],{stdio:['pipe','inherit','inherit']});
+(async()=>{for(let i=a;i<b;i++){for(let j=0;j<SUB;j++){k.globalAlpha=1;F.draw(k,i*8+Math.round(j*1.3));x.globalAlpha=1/(j+1);x.drawImage(c,0,0)}if(!p.stdin.write(Buffer.from(m.data())))await new Promise(r=>p.stdin.once('drain',r))}p.stdin.end()})();
