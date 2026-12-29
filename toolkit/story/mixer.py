@@ -53,6 +53,19 @@ def drum(t,d=1):
     for k in range(int(d/.042)):q=T(.05);add(bp(nz(len(q)),180,2400)*np.exp(-q*60),t+k*.042,.05+.13*k*.042/d)
 def whistle(t):add(tone(900,1500,.2),t,.05);add(tone(1500,1100,.22),t+.2,.05)
 def fire(t):add(tone(500,1300,.35)*np.linspace(1,.2,len(T(.35))),t-.35,.03);boom(t,.22);q=T(.8);add(bp(nz(len(q)),3000,9000)*np.exp(-q*5)*(rng.random(len(q))>.6),t+.04,.09)
+def clop(t,n=4,sp=.16):
+    for k in range(int(n)):
+        for o,f in((0,820),(sp*.45,640)):q=T(.09);add((np.sin(2*np.pi*f*q)+.5*np.sin(2*np.pi*f*1.52*q))*np.exp(-q*70),t+k*sp*1.35+o,.16)
+def tip(t,n):
+    for k in range(int(n)):add(bell([72,75][k%2],.25),t+k*.2,.06);q=T(.05);add(bp(nz(len(q)),600,2000)*np.exp(-q*70),t+k*.2,.05)
+def low(t):
+    for m,o in((43,0),(42,.35)):q=T(.9);add(np.sin(2*np.pi*440*2**((m-69)/12)*q)*np.exp(-q*3)*np.minimum(1,q/.02),t+o,.22)
+def alarm(t):
+    for k in range(3):
+        add(bell(81,.4),t+k*.36,.12);add(bell(76,.4),t+k*.36+.18,.12)
+def floor(t):add(bell(76,.9),t,.13);add(bell(72,.9),t+.16,.10);q=T(.05);add(bp(nz(len(q)),1500,5000)*np.exp(-q*80),t,.12)
+def heart(t,n):
+    for k in range(int(n)):thud(t+k*.49,.34);thud(t+k*.49+.15,.2)
 for e in J['sfx']:globals()[e[0]](*e[1:])
 b0=np.load('bed.npy').astype(float);n=np.arange(N);Jp=int(32*.9755*SR);Xx=int(39*SR);b=np.where(n<Xx,b0[np.minimum(n,len(b0)-1)],b0[np.clip(n-Jp,0,len(b0)-1)])
 w=int(.03*SR);u=np.linspace(0,1,w);b[Xx-w:Xx]=b0[Xx-w:Xx]*(1-u)+b0[Xx-w-Jp:Xx-Jp]*u
