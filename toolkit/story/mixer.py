@@ -66,6 +66,15 @@ def alarm(t):
 def floor(t):add(bell(76,.9),t,.13);add(bell(72,.9),t+.16,.10);q=T(.05);add(bp(nz(len(q)),1500,5000)*np.exp(-q*80),t,.12)
 def heart(t,n):
     for k in range(int(n)):thud(t+k*.49,.34);thud(t+k*.49+.15,.2)
+def siren(t,d=1.6,g=.07):
+    q=T(d);f=np.where((q*2.6%1)<.5,760,570);e=np.minimum(1,np.minimum(q/.05,(d-q)/.15));p=2*np.pi*np.cumsum(np.convolve(f,np.ones(900)/900,'same'))/SR;add((np.sin(p)+.3*np.sin(2*p)+.12*np.sin(3*p))*e,t,g)
+def gavel(t,n=2):
+    for k in range(int(n)):thud(t+k*.24,.7);q=T(.1);add((bp(nz(len(q)),500,2600)+.8*np.sin(2*np.pi*430*q))*np.exp(-q*48),t+k*.24,.3)
+def click(t):
+    for o in(0,.09):q=T(.05);add((bp(nz(len(q)),2500,8000)+.6*np.sin(2*np.pi*2600*q))*np.exp(-q*85),t+o,.3)
+def tick(t,n):
+    for k in range(int(n)):q=T(.04);add(np.sin(2*np.pi*(1900 if k%2 else 1500)*q)*np.exp(-q*120),t+k,.14)
+def flash(t):q=T(.25);add(bp(nz(len(q)),2000,9000)*np.exp(-q*22),t,.25);add(tone(2500,5200,.3)*np.exp(-T(.3)*6),t+.05,.02)
 for e in J['sfx']:globals()[e[0]](*e[1:])
 b0=np.load('bed.npy').astype(float);n=np.arange(N);Jp=int(32*.9755*SR);Xx=int(39*SR);b=np.where(n<Xx,b0[np.minimum(n,len(b0)-1)],b0[np.clip(n-Jp,0,len(b0)-1)])
 w=int(.03*SR);u=np.linspace(0,1,w);b[Xx-w:Xx]=b0[Xx-w:Xx]*(1-u)+b0[Xx-w-Jp:Xx-Jp]*u

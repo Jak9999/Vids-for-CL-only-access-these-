@@ -1,0 +1,6 @@
+const {rr,ell}=require('./kit.cjs');
+const street=(c,o,night)=>{c.fillStyle=night?'#2A2470':'#9ED8FF';c.fillRect(-300,-300,1700,2600);if(night){for(let i=0;i<40;i++)ell(c,(i*397)%1300-100,(i*233)%700+60,3+i%3,3+i%3,'rgba(255,255,255,.6)');ell(c,860,420,80,80,'#FFF2C2')}else{ell(c,860,430,84,84,'#FFF2C2');for(let j=-1;j<4;j++){const x=j*560-(o*.08)%560;ell(c,x,470+(j&1)*80,100,38,'#fff');ell(c,x+60,440+(j&1)*80,66,46,'#fff')}}
+ const H=night?['#4A3AA0','#5A48B8','#3E3090','#5240AC']:['#FF9E7A','#FFD27A','#8FC7FF','#F58FB0'];for(let j=-1;j<5;j++){const n=j+Math.floor(o*.55/330),x=j*330-(o*.55)%330,q=((n%4)+4)%4,h=[620,520,700,560][q];rr(c,x,1420-h,312,h+20,16,H[q]);rr(c,x-8,1404-h,328,34,12,night?'#2F2478':'#fff');for(let r=0;r<3;r++)for(let i=0;i<2;i++)rr(c,x+46+i*130,1420-h+80+r*140,90,90,14,night?((r*3+i+n)%3?'#FFE08A':'#2A2470'):'#EAF6FF');}
+ for(let j=-1;j<4;j++){const x=j*520-(o*.8)%520;rr(c,x-9,880,18,560,9,'#2B2350');ell(c,x,870,38,44,night?'#FFE98A':'#fff');if(night)ell(c,x,870,90,90,'rgba(255,233,138,.18)')}
+ c.fillStyle=night?'#5A4AAA':'#C9C3E8';c.fillRect(-300,1420,1700,900);c.fillStyle=night?'#6E5DC4':'#DCD7F4';c.fillRect(-300,1420,1700,26);for(let j=-1;j<6;j++){const x=j*300-o%300;rr(c,x,1500,8,280,4,night?'#4C3D98':'#B3ACD9')}c.fillStyle=night?'#3A2C86':'#9C94C9';c.fillRect(-300,1760,1700,700)};
+module.exports=street;
